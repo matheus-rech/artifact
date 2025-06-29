@@ -126,3 +126,6 @@ The modular structure enables better development practices while maintaining the
 ## Quick Shortcuts
 
 - Shortcut to quickly add to CLAUDE.md: Open the file and use a quick text insertion method
+
+## TODOs
+- Memorize this structure of TODOs
