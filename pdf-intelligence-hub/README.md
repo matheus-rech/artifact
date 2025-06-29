@@ -1,16 +1,64 @@
-# PDF Intelligence Hub
+# PDF Intelligence Hub 🚀
 
-A modern React-based PDF analysis and intelligence platform that combines document processing with AI-powered question answering, annotation tools, and figure extraction.
+A professional-grade PDF analysis platform with AI-powered question answering, advanced annotations, and intelligent document processing.
 
-## Features
+## 🎯 Quick Start
 
-- **PDF Upload & Processing**: Drag-and-drop PDF upload with real-time processing
-- **AI-Powered Q&A**: Ask questions about document content with citation-based responses
-- **Annotation System**: Drawing tools with multiple colors and brush types
-- **Figure Extraction**: Automatic extraction and display of images from PDFs
-- **Table Detection**: AI-powered table extraction and transcription
-- **History Management**: Persistent storage of Q&A sessions and annotations
-- **Modern UI**: Glass-morphism design with smooth animations
+### Option 1: Double-Click to Start (Easiest)
+1. **Double-click** `start-server.command` 
+2. Wait for the terminal to open and start the server
+3. Your browser will automatically open to `http://localhost:3000`
+
+### Option 2: Manual Terminal
+```bash
+cd /Users/matheusrech/artifact/pdf-intelligence-hub
+npm run dev
+```
+
+## 🌟 Features
+
+### Core Features
+- ✅ **PDF Viewer** - Zoom, rotate, fullscreen, navigation
+- ✅ **AI Q&A System** - Ask questions about your documents
+- ✅ **Smart Annotations** - Draw, highlight, erase with auto-save
+- ✅ **Full-Text Search** - Find content with visual highlighting
+- ✅ **Table Extraction** - AI-powered table detection and export
+- ✅ **Citation Highlighting** - Visual highlights for AI references
+
+### Professional Features
+- ✅ **Keyboard Shortcuts** - 20+ professional shortcuts
+- ✅ **Export System** - Multiple formats (PNG, CSV, HTML, JSON)
+- ✅ **Toast Notifications** - Real-time user feedback
+- ✅ **Accessibility** - Screen reader support, ARIA labels
+- ✅ **Auto-Save** - Annotations persist across sessions
+- ✅ **Error Handling** - Graceful error recovery
+
+## ⌨️ Keyboard Shortcuts
+
+Press `Ctrl+Shift+?` in the app to see all shortcuts, or:
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+F` | Search document |
+| `← →` | Previous/Next page |
+| `Ctrl +/-` | Zoom in/out |
+| `Ctrl+0` | Fit to page |
+| `F11` | Fullscreen |
+| `P` | Pen tool (annotation mode) |
+| `H` | Highlighter tool |
+| `E` | Eraser tool |
+| `Ctrl+S` | Save annotations |
+| `Ctrl+Shift+S` | Export session |
+| `Ctrl+1-4` | Switch tabs |
+
+## 🧪 Testing Guide
+
+1. **Upload a PDF** - Drag & drop or click to select
+2. **Ask Questions** - Use the AI panel on the right
+3. **Try Annotations** - Click edit button in viewer
+4. **Search Content** - Use search icon or Ctrl+F
+5. **Export Data** - Click download icon in header
+6. **Extract Tables** - Go to Tables tab and click extract
 
 ## Tech Stack
 

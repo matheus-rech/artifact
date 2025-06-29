@@ -10,7 +10,9 @@ export default defineConfig({
   },
   optimizeDeps: {
     // Include PDF.js in dependency optimization
-    include: ['pdfjs-dist']
+    include: ['pdfjs-dist'],
+    // Exclude the worker from optimization
+    exclude: ['pdfjs-dist/build/pdf.worker.js']
   },
   server: {
     // Configure development server

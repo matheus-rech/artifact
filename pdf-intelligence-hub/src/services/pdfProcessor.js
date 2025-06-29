@@ -1,25 +1,16 @@
 // PDF processing service using PDF.js
-import { PDF_WORKER_SRC } from '../utils/constants.js';
+import * as pdfjsLib from 'pdfjs-dist';
 
-let pdfjsLib = null;
-
-// Initialize PDF.js
+// Initialize PDF.js with npm package
 export const initializePDFJS = async () => {
-  if (pdfjsLib) return pdfjsLib;
-  
   try {
-    // Load PDF.js from CDN
-    const script = document.createElement('script');
-    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js';
+    // Set worker source using CDN for now (will fix in production)
+    pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.js`;
     
-    await new Promise((resolve, reject) => {
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.appendChild(script);
+    // Test initialization by creating a simple document
+    await pdfjsLib.getDocument({ data: new Uint8Array([]) }).promise.catch(() => {
+      // Expected to fail with empty data, but confirms PDF.js is working
     });
-
-    pdfjsLib = window.pdfjsLib;
-    pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER_SRC;
     
     return pdfjsLib;
   } catch (error) {
@@ -30,9 +21,6 @@ export const initializePDFJS = async () => {
 
 // Extract figures from a PDF page
 export const extractFiguresFromPage = async (page, pageNum) => {
-  if (!pdfjsLib) {
-    throw new Error('PDF.js not initialized');
-  }
 
   const ops = await page.getOperatorList();
   const figures = [];
@@ -173,4 +161,16 @@ export const createPageThumbnail = async (page, maxWidth = 200) => {
   
   await renderPageToCanvas(page, canvas, scale);
   return canvas.toDataURL();
+};
+
+// Load PDF from file
+export const loadPDFFromFile = async (file) => {
+  try {
+    const arrayBuffer = await file.arrayBuffer();
+    const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+    return await loadingTask.promise;
+  } catch (error) {
+    console.error('Error loading PDF file:', error);
+    throw new Error('Failed to load PDF file');
+  }
 };

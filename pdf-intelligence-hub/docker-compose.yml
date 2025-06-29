@@ -1,0 +1,131 @@
+# PDF Intelligence Hub - Docker Compose Configuration
+# Complete containerized deployment with all services
+
+version: '3.8'
+
+services:
+  # Production service
+  pdf-intelligence-hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pdf-intelligence-hub-prod
+    ports:
+      - "80:80"
+    environment:
+      - VITE_GEMINI_API_KEY=${VITE_GEMINI_API_KEY}
+      - VITE_APP_TITLE=PDF Intelligence Hub
+      - VITE_APP_VERSION=1.0.0
+      - VITE_APP_DESCRIPTION=Professional PDF Analysis Platform
+      - VITE_DEBUG_MODE=false
+    volumes:
+      # Optional: Mount config for runtime changes
+      - ./docker/config:/usr/share/nginx/html/config
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.pdf-hub.rule=Host(`pdf-hub.local`)"
+      - "traefik.http.services.pdf-hub.loadbalancer.server.port=80"
+    networks:
+      - pdf-hub-network
+
+  # Development service (alternative)
+  pdf-intelligence-hub-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: pdf-intelligence-hub-dev
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_GEMINI_API_KEY=${VITE_GEMINI_API_KEY}
+      - VITE_DEBUG_MODE=true
+    volumes:
+      # Mount source code for hot reload
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
+    profiles:
+      - dev
+    networks:
+      - pdf-hub-network
+
+  # Redis for future caching needs (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: pdf-hub-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    profiles:
+      - full
+    networks:
+      - pdf-hub-network
+
+  # Nginx reverse proxy for multi-service setup (optional)
+  nginx-proxy:
+    image: nginx:alpine
+    container_name: pdf-hub-proxy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./docker/proxy.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - pdf-intelligence-hub
+    restart: unless-stopped
+    profiles:
+      - proxy
+    networks:
+      - pdf-hub-network
+
+  # Monitoring with Prometheus (optional)
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: pdf-hub-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./docker/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    restart: unless-stopped
+    profiles:
+      - monitoring
+    networks:
+      - pdf-hub-network
+
+  # Grafana for dashboards (optional)
+  grafana:
+    image: grafana/grafana:latest
+    container_name: pdf-hub-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+    restart: unless-stopped
+    profiles:
+      - monitoring
+    networks:
+      - pdf-hub-network
+
+volumes:
+  redis_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+networks:
+  pdf-hub-network:
+    driver: bridge
+    name: pdf-hub-network
