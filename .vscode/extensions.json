@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "ms-vscode.live-server",
+    "ms-vscode.vscode-browser-preview",
+    "bradlc.vscode-tailwindcss",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "formulahendry.auto-rename-tag",
+    "christian-kohler.path-intellisense",
+    "ms-vscode.vscode-json",
+    "ritwickdey.liveserver"
+  ]
+}

@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply m-0 font-sans antialiased;
+    @apply bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900;
+    @apply text-white min-h-screen;
+  }
+  
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  .glass-panel {
+    @apply bg-white/10 backdrop-blur-xl rounded-3xl border border-white/20;
+  }
+  
+  .glass-button {
+    @apply px-4 py-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-lg border border-white/20;
+    @apply text-white font-medium transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-500/50;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent;
+  }
+  
+  .status-indicator {
+    @apply inline-flex items-center gap-3 px-8 py-4 bg-white/5 backdrop-blur-2xl rounded-full;
+    @apply shadow-2xl text-gray-300 font-medium border border-white/10;
+  }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .backdrop-blur-xs {
+    backdrop-filter: blur(2px);
+  }
+  
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+}
+
+/* PDF-specific styles */
+.pdf-canvas {
+  @apply max-w-full rounded-lg shadow-2xl border border-white/10;
+}
+
+.annotation-canvas {
+  @apply absolute top-0 left-0 pointer-events-none;
+}
+
+.annotation-canvas.drawing {
+  @apply pointer-events-auto cursor-crosshair;
+}
+
+/* Highlight styles for PDF text */
+.highlight {
+  @apply bg-yellow-400/30 px-0.5 py-0 rounded-sm;
+}
+
+.highlight-citation {
+  @apply bg-blue-400/30 px-0.5 py-0 rounded-sm border border-blue-400/50;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-black/10 rounded;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/20 rounded hover:bg-white/30;
+}
