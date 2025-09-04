@@ -14,7 +14,7 @@
     "type-check": "echo 'No TypeScript configured'"
   },
   "dependencies": {
-    "@anthropic-ai/claude-code": "^1.0.35",
+    "@anthropic-ai/claude-code": "^1.0.87",
     "lucide-react": "^0.525.0",
     "pdfjs-dist": "^5.3.31",
     "react": "^19.1.0",
